@@ -1,0 +1,58 @@
+local L = game:GetService("Lighting")
+local S = Instance.new("ScreenGui", game:GetService("CoreGui"))
+local M = Instance.new("Frame", S)
+local B = Instance.new("TextButton", M)
+local T = Instance.new("TextLabel", M)
+local On = false
+M.Size = UDim2.new(0, 220, 0, 120)
+M.Position = UDim2.new(0.5, -110, 0.3, 0)
+M.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+M.BorderSizePixel = 2
+M.Active = true
+M.Draggable = true
+T.Size = UDim2.new(1, 0, 0, 40)
+T.BackgroundTransparency = 1
+T.TextSize = 25
+T.Font = Enum.Font.SourceSansBold
+T.Text = "TRƯỜNG HUB"
+B.Size = UDim2.new(0, 180, 0, 50)
+B.Position = UDim2.new(0.5, -90, 0.5, 0)
+B.BorderSizePixel = 0
+B.TextSize = 20
+B.Font = Enum.Font.SourceSansBold
+B.Text = "Sáng: OFF"
+task.spawn(function()
+while task.wait() do
+local H = tick() % 5 / 5
+local C = Color3.fromHSV(H, 1, 1)
+T.TextColor3 = C
+M.BorderColor3 = C
+B.BackgroundColor3 = C
+B.TextColor3 = Color3.new(0, 0, 0)
+end
+end)
+B.MouseButton1Click:Connect(function()
+On = not On
+if On then
+B.Text = "Sáng: ON"
+else
+B.Text = "Sáng: OFF"
+L.Brightness = 1
+L.ClockTime = 12
+L.GlobalShadows = true
+L.ExposureCompensation = 0
+end
+end)
+task.spawn(function()
+while task.wait() do
+if On then
+L.Brightness = 3
+L.ClockTime = 14
+L.FogEnd = 9e9
+L.GlobalShadows = false
+L.OutdoorAmbient = Color3.fromRGB(150, 150, 150)
+L.Ambient = Color3.fromRGB(150, 150, 150)
+L.ExposureCompensation = 0.5
+end
+end
+end)
